@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getTags } from "../api";
 
 function PopularTags() {
   const [tags, setTags] = useState<string[]>([]);
@@ -8,13 +9,7 @@ function PopularTags() {
   useEffect(() => {
     async function fetchTags() {
       try {
-        const response = await fetch("https://realworld.habsida.net/api/tags");
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch tags");
-        }
-
-        const data = await response.json();
+        const data = await getTags();
         setTags(data.tags);
       } catch (e) {
         if (e instanceof Error) {

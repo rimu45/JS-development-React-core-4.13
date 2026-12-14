@@ -1,16 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import Markdown from "react-markdown";
-
-type Article = {
-  slug: string;
-  title: string;
-  description: string;
-  author: {
-    username: string;
-  };
-  body: string;
-};
+import type { Article } from "../types.ts";
+import { getArticle } from "../api";
 
 function ArticleDetails() {
   const [article, setArticle] = useState<Article>();
@@ -19,25 +11,32 @@ function ArticleDetails() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const controller = new AbortController();
     async function fetchArticle() {
       try {
-        const response = await fetch(
-          `https://realworld.habsida.net/api/articles/${slug}`,
-        );
-        if (!response.ok) {
-          throw new Error("Article fetch failed");
+        setIsLoading(true);
+        setError(null);
+        if (!slug) {
+          throw new Error("Article slug is missing");
         }
-        const data = await response.json();
+        const data = await getArticle(slug, controller.signal);
+
         setArticle(data.article);
       } catch (e) {
+        if (controller.signal.aborted) {
+          return;
+        }
         if (e instanceof Error) {
           setError(e.message);
         }
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     }
     fetchArticle();
+    return () => controller.abort();
   }, [slug]);
 
   if (isLoading) {

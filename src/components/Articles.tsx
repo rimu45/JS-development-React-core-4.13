@@ -1,18 +1,8 @@
-import { lazy, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "react-router";
+import type { Article } from "../types.ts";
+import { getArticles } from "../api";
 
-type Article = {
-  slug: string;
-  title: string;
-  description: string;
-  author: {
-    username: string;
-  };
-  favoritesCount: number;
-  favorited: boolean;
-  createdAt: string;
-  tagList: string[];
-};
 const PopularTags = lazy(() => import("./PopularTags"));
 function Articles() {
   const [list, setList] = useState<Article[]>([]);
@@ -20,7 +10,7 @@ function Articles() {
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [articlesCount, setArticleCount] = useState(0);
-  const limit = 5;
+  const limit = 3;
 
   const offset = (currentPage - 1) * limit;
   const totalPage = Math.ceil(articlesCount / limit);
@@ -32,45 +22,43 @@ function Articles() {
   );
 
   useEffect(() => {
+    const controller = new AbortController();
     async function getData() {
       try {
         setIsLoading(true);
         setError(null);
-        const link = `https://realworld.habsida.net/api/articles?limit=${limit}&offset=${offset}`;
-        const response = await fetch(link);
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch articles");
-        }
-
-        const data = await response.json();
-
-        console.log("First article:", data.articles[0]);
-        console.log("Article tags:", data.articles[0].tagList);
+        const data = await getArticles(limit, offset);
 
         setList(data.articles);
         setArticleCount(data.articlesCount);
       } catch (e) {
+        if (controller.signal.aborted) {
+          return;
+        }
         if (e instanceof Error) {
           setError(e.message);
         }
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     }
     getData();
+    return () => controller.abort();
   }, [currentPage, offset]);
 
-  if (isLoading) {
-    return <p>Loading...</p>;
-  }
   if (error) {
     return <p>Something went wrong: {error}</p>;
   }
 
   return (
     <div>
-      <PopularTags />
+      <Suspense fallback={<h2>Loading tags...</h2>}>
+        <PopularTags />
+      </Suspense>
+
+      {isLoading && <p>Loading articles...</p>}
       {list.map((article) => (
         <div
           key={article.slug}
