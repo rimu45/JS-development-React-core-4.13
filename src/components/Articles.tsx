@@ -58,7 +58,9 @@ function Articles() {
       try {
         setIsLoading(true);
         setError(null);
-        const data = await getArticles(limit, offset);
+        const data = await getArticles(limit, offset, token, {
+          signal: controller.signal,
+        });
 
         setList(data.articles);
         setArticleCount(data.articlesCount);
@@ -77,7 +79,7 @@ function Articles() {
     }
     getData();
     return () => controller.abort();
-  }, [currentPage, offset]);
+  }, [currentPage, offset, token]);
 
   if (error) {
     return <p>Something went wrong: {error}</p>;

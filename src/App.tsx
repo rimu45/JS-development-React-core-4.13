@@ -1,9 +1,15 @@
 import { lazy, Suspense, useState, useEffect } from "react";
-import { createBrowserRouter, Outlet, RouterProvider } from "react-router";
+import {
+  createBrowserRouter,
+  useLocation,
+  Outlet,
+  RouterProvider,
+} from "react-router";
 import EditArticle from "./pages/EditArticle";
 import { getCurrentUser } from "./api";
 import type { User } from "./types";
 import Settings from "./pages/Settings";
+import BackButton from "./components/BackButton";
 
 const Articles = lazy(() => import("./components/Articles"));
 const ArticleDetails = lazy(() => import("./components/ArticleDetails"));
@@ -17,6 +23,7 @@ function Layout() {
   const [token, setToken] = useState<string | null>(() =>
     localStorage.getItem("token"),
   );
+  const location = useLocation();
   const [user, setUser] = useState<User | null>(null);
   function updateToken(newToken: string | null) {
     setToken(newToken);
@@ -46,6 +53,7 @@ function Layout() {
   return (
     <div className="max-w-4xl w-full mx-auto">
       <NavBar token={token} setToken={updateToken} user={user} />
+      {location.pathname !== "/" && <BackButton />}
       <div className="bg-[#5CB85C] text-center text-white mt-2 py-9">
         <h1 className="inline-block text-4xl border-b-2 text-white  decoration-2 font-bold mb-0 leading-none">
           Realworld Blog

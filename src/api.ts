@@ -33,11 +33,21 @@ async function request(url: string, options: RequestInit = {}) {
 export async function getArticles(
   limit: number,
   offset: number,
+  token?: string | null,
   options: RequestInit = {},
 ) {
   const url = `${API_BASE_URL}/articles?limit=${limit}&offset=${offset}`;
 
-  return request(url, options);
+  const headers = new Headers(options.headers);
+
+  if (token) {
+    headers.set("Authorization", `Token ${token}`);
+  }
+
+  return request(url, {
+    ...options,
+    headers,
+  });
 }
 
 export async function getArticle(slug: string, options: RequestInit = {}) {
