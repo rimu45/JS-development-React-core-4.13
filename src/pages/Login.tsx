@@ -75,22 +75,16 @@ function Login() {
         type="password"
         {...register("password", {
           required: "Password is required",
-          minLength: {
-            value: 8,
-            message: "Password should be at least 8 characters.",
-          },
         })}
         placeholder="Password"
-       className={styles.input}
+        className={styles.input}
       />
 
       {errors.password && (
         <p className="text-red-500 text-sm">{errors.password.message}</p>
       )}
 
-      {serverError && (
-        <p className="text-red-500 text-sm">{serverError}</p>
-      )}
+      {serverError && <p className="text-red-500 text-sm">{serverError}</p>}
 
       <button
         type="submit"

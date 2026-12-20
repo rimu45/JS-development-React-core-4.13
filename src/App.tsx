@@ -1,19 +1,51 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router";
+import EditArticle from "./pages/EditArticle";
+import { getCurrentUser } from "./api";
+import type { User } from "./types";
+import Settings from "./pages/Settings";
 
 const Articles = lazy(() => import("./components/Articles"));
 const ArticleDetails = lazy(() => import("./components/ArticleDetails"));
 const NavBar = lazy(() => import("./components/NavBar"));
 const Register = lazy(() => import("./pages/Register"));
-const SignIn = lazy(() => import("./pages/login"));
+const SignIn = lazy(() => import("./pages/Login"));
 const ProtectedRoute = lazy(() => import("./components/ProtectedRoute"));
+const NewArticle = lazy(() => import("./pages/NewArticle"));
+const Profile = lazy(() => import("./pages/Profile"));
 function Layout() {
   const [token, setToken] = useState<string | null>(() =>
     localStorage.getItem("token"),
   );
+  const [user, setUser] = useState<User | null>(null);
+  function updateToken(newToken: string | null) {
+    setToken(newToken);
+
+    if (!newToken) {
+      setUser(null);
+    }
+  }
+  useEffect(() => {
+    if (!token) {
+      return;
+    }
+
+    async function fetchUser(currentToken: string) {
+      try {
+        const result = await getCurrentUser(currentToken);
+        setUser(result.user);
+      } catch {
+        localStorage.removeItem("token");
+        updateToken(null);
+        setUser(null);
+      }
+    }
+
+    fetchUser(token);
+  }, [token]);
   return (
     <div className="max-w-4xl w-full mx-auto">
-      <NavBar token={token} setToken={setToken} />
+      <NavBar token={token} setToken={updateToken} user={user} />
       <div className="bg-[#5CB85C] text-center text-white mt-2 py-9">
         <h1 className="inline-block text-4xl border-b-2 text-white  decoration-2 font-bold mb-0 leading-none">
           Realworld Blog
@@ -22,7 +54,7 @@ function Layout() {
           A place to share your knowledge.
         </p>
       </div>
-      <Outlet context={{ token, setToken }} />
+      <Outlet context={{ token, setToken: updateToken, user, setUser }} />
     </div>
   );
 }
@@ -55,12 +87,20 @@ const router = createBrowserRouter([
         element: <ProtectedRoute />,
         children: [
           {
-            path: "editor",
-            element: <div>Editor Page</div>,
+            path: "new-article",
+            element: <NewArticle />,
+          },
+          {
+            path: "articles/:slug/edit",
+            element: <EditArticle />,
           },
           {
             path: "settings",
-            element: <div>Settings Page</div>,
+            element: <Settings />,
+          },
+          {
+            path: "profile",
+            element: <Profile />,
           },
         ],
       },

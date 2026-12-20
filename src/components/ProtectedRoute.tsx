@@ -1,14 +1,17 @@
 import { Navigate, Outlet, useOutletContext } from "react-router";
-type TokenType = {
+type ContextType = {
   token: string | null;
+  setToken: (token: string | null) => void;
 };
 
 function ProtectedRoute() {
-  const { token } = useOutletContext<TokenType>();
-  if (!token) {
-    return <Navigate to="/sign-in" replace/>;
+  const context = useOutletContext<ContextType>();
+
+  if (!context.token) {
+    return <Navigate to="/sign-in" replace />;
   }
-  return <Outlet />;
+
+  return <Outlet context={context} />;
 }
 
 export default ProtectedRoute;

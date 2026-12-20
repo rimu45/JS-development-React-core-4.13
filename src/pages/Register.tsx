@@ -31,9 +31,7 @@ function Register() {
       setToken(result.user.token);
       navigate("/");
     } catch (e) {
-      setServerError(
-        e instanceof Error ? e.message : "Something went wrong",
-      );
+      setServerError(e instanceof Error ? e.message : "Something went wrong");
     }
   }
 
@@ -65,7 +63,11 @@ function Register() {
           },
         })}
         placeholder="Username"
-        className={styles.input}
+        className={`w-full rounded-md border px-4 py-3 outline-none ${
+          serverError?.includes("username")
+            ? "border-red-500 focus:ring-1 focus:ring-red-500"
+            : "border-gray-300 focus:border-green-600 focus:ring-1 focus:ring-green-600"
+        }`}
       />
 
       {errors.username && (
@@ -82,7 +84,11 @@ function Register() {
           },
         })}
         placeholder="Email"
-        className={styles.input}
+        className={`w-full rounded-md border px-4 py-3 outline-none ${
+          serverError?.includes("email")
+            ? "border-red-500 focus:ring-1 focus:ring-red-500"
+            : "border-gray-300 focus:border-green-600 focus:ring-1 focus:ring-green-600"
+        }`}
       />
 
       {errors.email && (
@@ -94,8 +100,12 @@ function Register() {
         {...register("password", {
           required: "Password is required",
           minLength: {
-            value: 8,
-            message: "Password should be at least 8 characters.",
+            value: 6,
+            message: "Password must be at least 6 characters",
+          },
+          maxLength: {
+            value: 40,
+            message: "Password must not exceed 40 characters",
           },
         })}
         placeholder="Password"
@@ -118,9 +128,7 @@ function Register() {
       />
 
       {errors.confirmPassword && (
-        <p className="text-red-500 text-sm">
-          {errors.confirmPassword.message}
-        </p>
+        <p className="text-red-500 text-sm">{errors.confirmPassword.message}</p>
       )}
 
       <label className="flex items-center gap-2 text-sm text-gray-600">
@@ -128,6 +136,7 @@ function Register() {
           type="checkbox"
           {...register("agreement", {
             validate: (value) => value || "You must accept the agreement.",
+            deps: ["password"],
           })}
           className="h-4 w-4 accent-green-600"
         />
@@ -139,13 +148,19 @@ function Register() {
       )}
 
       {serverError && (
-        <p className="text-red-500 text-sm">{serverError}</p>
+        <p className="text-red-500 text-sm">
+          {serverError.includes("username")
+            ? "This username is already taken."
+            : serverError.includes("email")
+              ? "This email is already registered."
+              : serverError}
+        </p>
       )}
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="self-end bg-green-600 hover:bg-green-700 disabled:bg-green-300 text-white px-6 py-3 rounded text-lg"
+        className="self-end bg-green-600 hover:bg-green-700 disabled:bg-green-300 text-white px-6 py-3 mb-5 rounded text-lg"
       >
         {isSubmitting ? "Registering..." : "Register"}
       </button>
