@@ -89,7 +89,7 @@ function ArticleForm({ onSubmit, initialData }: Props) {
       <div className="mt-4">
         <label className="block text-sm font-medium mb-2">Tags</label>
 
-        <div className="flex gap-2">
+        <div className="flex gap-2 w-full min-w-0">
           <input
             type="text"
             value={tagInput}
@@ -101,13 +101,13 @@ function ArticleForm({ onSubmit, initialData }: Props) {
               }
             }}
             placeholder="Enter a tag"
-            className="flex-1 rounded-md border border-gray-300 px-4 py-2 outline-none focus:border-green-600"
+            className="flex-1 min-w-0 rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-green-600"
           />
 
           <button
             type="button"
             onClick={addTag}
-            className="rounded-md bg-green-600 px-4 py-2 text-white hover:bg-green-700"
+            className="shrink-0 rounded-md bg-green-600 px-3 py-2 text-sm text-white hover:bg-green-700"
           >
             Add
           </button>

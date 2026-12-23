@@ -159,7 +159,7 @@ function Articles() {
         <button
           disabled={currentPage === 1}
           onClick={() => setCurrentPage(currentPage - 1)}
-          className="border border-gray-300 px-3 py-1 text-sm rounded disabled:opacity-40 disabled:cursor-not-allowed"
+          className="border border-gray-300 px-2 sm:px-3 py-1 text-xs sm:text-sm rounded whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed"
         >
           Previous
         </button>
@@ -168,7 +168,7 @@ function Articles() {
             <button
               key={number}
               onClick={() => setCurrentPage(number)}
-              className={`border px-3 py-1 text-sm rounded ${
+              className={`border px-2 sm:px-3 py-1 text-xs sm:text-sm rounded ${
                 currentPage === number
                   ? "bg-green-600 text-white border-green-600"
                   : "bg-white text-gray-600 border-gray-300"
@@ -181,7 +181,7 @@ function Articles() {
         <button
           disabled={currentPage === totalPage}
           onClick={() => setCurrentPage(currentPage + 1)}
-          className="border border-gray-300 px-3 py-1 text-sm rounded disabled:opacity-40 disabled:cursor-not-allowed"
+          className="border border-gray-300 px-2 sm:px-3 py-1 text-xs sm:text-sm rounded whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed"
         >
           Next
         </button>
