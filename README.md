@@ -8,38 +8,18 @@ A responsive blogging platform built with React and TypeScript, inspired by the 
 
 ## ✨ Features
 
-### Authentication
-
-- User registration and login.
-- Form validation using React Hook Form.
-- Authentication with API tokens.
-- Protected routes for authenticated users.
-- Logout functionality.
-
-### Articles
-
-- Browse articles with server-side pagination.
-- View individual article details.
-- Create new articles.
-- Edit and delete articles.
-- Add and manage article tags.
-- Like and unlike articles.
-- Persistent favorite status for authenticated users.
-
-### User Profile
-
-- View user profile information.
-- Edit profile settings.
-- Update username and profile information.
-
-### User Experience
-
-- Responsive layout.
-- Navigation using React Router.
-- Reusable components.
-- Loading and error states.
-- Confirmation modal for destructive actions.
-- Back navigation across pages.
+- User registration and login with token-based authentication
+- Form validation using React Hook Form
+- Protected routes for authenticated users
+- Browse articles with server-side pagination
+- View, create, edit, and delete articles
+- Add and manage article tags
+- Like and unlike articles with persistent favorite status
+- View user profiles and update profile settings
+- Responsive layout for mobile and desktop
+- Loading and error states
+- Confirmation modal for destructive actions
+- Reusable components and navigation with React Router
 
 ## 🛠️ Technologies
 
@@ -57,12 +37,6 @@ A responsive blogging platform built with React and TypeScript, inspired by the 
 - Husky
 - lint-staged
 
-## 🔗 API
-
-This project uses the RealWorld API:
-
-https://realworld.habsida.net/api
-
 ## 💻 Getting Started
 
 ### Prerequisites
@@ -73,16 +47,11 @@ https://realworld.habsida.net/api
 
 ### Installation
 
-Clone the repository:
+Clone the repository and navigate to the project directory:
 
 ```bash
-git clone https://github.com/rimu45/react-core-4.13.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd react-core-4.13
+git clone <repository-url>
+cd <project-directory>
 ```
 
 Install dependencies:
@@ -106,16 +75,9 @@ Open the local development URL provided by Vite.
 | `npm run dev`     | Starts the development server         |
 | `npm run build`   | Builds the application for production |
 | `npm run lint`    | Runs ESLint                           |
+| `npm run format`  | Formats code with Prettier            |
 | `npm run preview` | Previews the production build         |
 
 ## 📦 Deployment
 
 The application is deployed using Vercel.
-
-Every push to the connected GitHub repository can trigger an automatic deployment.
-
-## 👩‍💻 Author
-
-**Rimu**
-
-GitHub: [@rimu45](https://github.com/rimu45)
