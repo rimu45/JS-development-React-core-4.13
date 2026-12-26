@@ -24,7 +24,7 @@ function EditArticle() {
         if (!slug) {
           throw new Error("Article slug is missing");
         }
-        const data = await getArticle(slug, {
+        const data = await getArticle(slug, token, {
           signal: controller.signal,
         });
 
@@ -49,10 +49,10 @@ function EditArticle() {
     }
     articleInfo();
     return () => controller.abort();
-  }, [slug]);
+  }, [slug, token]);
   async function handleUpdate(data: NewArticleType) {
     if (!token) {
-      setError("You must be logged in to create an article.");
+      setError("You must be logged in to edit an article.");
       return;
     }
     try {

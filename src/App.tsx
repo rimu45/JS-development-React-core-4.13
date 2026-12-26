@@ -4,6 +4,8 @@ import {
   useLocation,
   Outlet,
   RouterProvider,
+  Navigate,
+  useOutletContext,
 } from "react-router";
 import EditArticle from "./pages/EditArticle";
 import { getCurrentUser } from "./api";
@@ -66,6 +68,20 @@ function Layout() {
     </div>
   );
 }
+function GuestRoute() {
+  const context = useOutletContext<{
+    token: string | null;
+    setToken: (token: string | null) => void;
+    user: User | null;
+    setUser: (user: User | null) => void;
+  }>();
+
+  return context.token ? (
+    <Navigate to="/articles" replace />
+  ) : (
+    <Outlet context={context} />
+  );
+}
 const router = createBrowserRouter([
   {
     path: "/",
@@ -84,12 +100,17 @@ const router = createBrowserRouter([
         element: <ArticleDetails />,
       },
       {
-        path: "sign-up",
-        element: <Register />,
-      },
-      {
-        path: "sign-in",
-        element: <SignIn />,
+        element: <GuestRoute />,
+        children: [
+          {
+            path: "sign-up",
+            element: <Register />,
+          },
+          {
+            path: "sign-in",
+            element: <SignIn />,
+          },
+        ],
       },
       {
         element: <ProtectedRoute />,

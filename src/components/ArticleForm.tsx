@@ -57,6 +57,8 @@ function ArticleForm({ onSubmit, initialData }: Props) {
         className="w-full rounded-md border border-gray-300 px-4 py-3 text-base outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
         {...register("title", {
           required: "Title is required",
+          validate: (value) =>
+            value.trim() !== "" || "Title cannot contain only spaces",
         })}
       />
       {errors.title && (
@@ -69,6 +71,8 @@ function ArticleForm({ onSubmit, initialData }: Props) {
         className="w-full rounded-md border border-gray-300 px-4 py-3 text-base outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
         {...register("description", {
           required: "Description is required",
+          validate: (value) =>
+            value.trim() !== "" || "Title cannot contain only spaces",
         })}
       />
       {errors.description && (
@@ -80,6 +84,8 @@ function ArticleForm({ onSubmit, initialData }: Props) {
         className="h-40 w-full resize-y rounded-md border border-gray-300 px-4 py-3 text-sm leading-relaxed outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
         {...register("body", {
           required: "Body is required",
+          validate: (value) =>
+            value.trim() !== "" || "Title cannot contain only spaces",
         })}
       />
       {errors.body && (

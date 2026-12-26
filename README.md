@@ -31,7 +31,6 @@ A responsive blogging platform built with React and TypeScript, inspired by the 
 - React Hook Form
 - React Markdown
 - Phosphor Icons
-- date-fns
 - ESLint
 - Prettier
 - Husky
@@ -50,8 +49,8 @@ A responsive blogging platform built with React and TypeScript, inspired by the 
 Clone the repository and navigate to the project directory:
 
 ```bash
-git clone <repository-url>
-cd <project-directory>
+git clone https://github.com/rimu45/JS-development-React-core-4.13.git
+cd JS-development-React-core-4.13
 ```
 
 Install dependencies:
@@ -81,3 +80,5 @@ Open the local development URL provided by Vite.
 ## 📦 Deployment
 
 The application is deployed using Vercel.
+
+**Live Demo:** https://react-core-413-1t7qgo2xz-rimu45.vercel.app/

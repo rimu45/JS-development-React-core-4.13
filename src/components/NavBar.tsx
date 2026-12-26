@@ -9,7 +9,8 @@ type Props = {
 };
 
 function NavBar({ token, user }: Props) {
-  const iconStyles = "text-green-600 hover:text-green-800 transition-colors";
+  const iconStyles =
+    "flex flex-col items-center justify-center gap-1 text-center text-green-700 hover:text-green-800 transition-colors";
 
   return (
     <div className="flex justify-between items-center px-4 sm:px-6 mt-2 py-3">
@@ -21,9 +22,10 @@ function NavBar({ token, user }: Props) {
       </Link>
 
       {token ? (
-        <div className="flex gap-4 sm:gap-6 items-center">
+        <div className="flex gap-6 sm:gap-6 items-center">
           <Link to="/" className={iconStyles} title="Home" aria-label="Home">
             <House size={24} weight="duotone" />
+            <span className="text-xs">Home</span>
           </Link>
 
           <Link
@@ -33,6 +35,7 @@ function NavBar({ token, user }: Props) {
             aria-label="New Article"
           >
             <NotePencil size={24} weight="duotone" />
+            <span className="text-xs">New article</span>
           </Link>
 
           <Link
@@ -42,6 +45,7 @@ function NavBar({ token, user }: Props) {
             aria-label="Settings"
           >
             <GearSix size={24} weight="duotone" />
+            <span className="text-xs">Settings</span>
           </Link>
 
           {user && (
@@ -53,8 +57,11 @@ function NavBar({ token, user }: Props) {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = "/default-avatar.svg";
                 }}
-                className="w-7 h-7 rounded-full object-cover border border-gray-200"
+                className="h-6 w-6 flex flex-col items-center gap-1 text-green-700 hover:text-green-1200 transition-colors"
               />
+              <span className="text-xs text-green-700 hover:text-green-1200 transition-colors">
+                {user.username}
+              </span>
             </Link>
           )}
         </div>

@@ -119,7 +119,7 @@ function Register() {
       <input
         type="password"
         {...register("confirmPassword", {
-          required: "Password is required",
+          required: "Please confirm your password",
           validate: (value) =>
             value === getValues("password") || "Passwords do not match",
         })}

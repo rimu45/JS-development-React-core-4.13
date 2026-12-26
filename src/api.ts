@@ -50,10 +50,23 @@ export async function getArticles(
   });
 }
 
-export async function getArticle(slug: string, options: RequestInit = {}) {
+export async function getArticle(
+  slug: string,
+  token?: string | null,
+  options: RequestInit = {},
+) {
   const url = `${API_BASE_URL}/articles/${slug}`;
 
-  return request(url, options);
+  const headers = new Headers(options.headers);
+
+  if (token) {
+    headers.set("Authorization", `Token ${token}`);
+  }
+
+  return request(url, {
+    ...options,
+    headers,
+  });
 }
 export async function getTags() {
   const url = `${API_BASE_URL}/tags`;

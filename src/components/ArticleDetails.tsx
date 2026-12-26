@@ -1,16 +1,24 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate, useOutletContext } from "react-router";
 import Markdown from "react-markdown";
-import type { Article } from "../types.ts";
-import { getArticle, deleteArticle } from "../api";
+import type { Article, User } from "../types.ts";
+import {
+  getArticle,
+  deleteArticle,
+  favoriteArticle,
+  unfavoriteArticle,
+} from "../api";
 import ConfirmationModal from "../components/ConfirmationModal";
 
 function ArticleDetails() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-  const { token } = useOutletContext<{
+  const [isFavoriteLoading, setIsFavoriteLoading] = useState(false);
+  const { token, user } = useOutletContext<{
     token: string | null;
     setToken: (token: string | null) => void;
+    user: User | null;
+    setUser: (user: User | null) => void;
   }>();
   const navigate = useNavigate();
   const [article, setArticle] = useState<Article>();
@@ -27,7 +35,9 @@ function ArticleDetails() {
         if (!slug) {
           throw new Error("Article slug is missing");
         }
-        const data = await getArticle(slug);
+        const data = await getArticle(slug, token, {
+          signal: controller.signal,
+        });
 
         setArticle(data.article);
       } catch (e) {
@@ -45,8 +55,25 @@ function ArticleDetails() {
     }
     fetchArticle();
     return () => controller.abort();
-  }, [slug]);
+  }, [slug, token]);
 
+  async function handleFavorite() {
+    if (!token || !article || isFavoriteLoading) return;
+
+    try {
+      setIsFavoriteLoading(true);
+
+      const result = article.favorited
+        ? await unfavoriteArticle(article.slug, token)
+        : await favoriteArticle(article.slug, token);
+
+      setArticle(result.article);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong");
+    } finally {
+      setIsFavoriteLoading(false);
+    }
+  }
   async function handleDelete() {
     if (!token || !slug) return;
 
@@ -74,6 +101,7 @@ function ArticleDetails() {
   }
   const buttonStyles =
     "inline-block rounded-md border border-green-600 px-4 py-2 text-sm mt-5 mr-3 font-medium text-green-700 transition hover:bg-green-600 hover:text-white";
+  const isAuthor = user?.username === article.author.username;
   return (
     <div className="px-5 py-5">
       <h2 className="text-xl font-bold text-gray-800 mb-3">{article.title}</h2>
@@ -100,6 +128,23 @@ function ArticleDetails() {
       </div>
       <p>{article.description}</p>
       <Markdown>{article.body}</Markdown>
+      {token && (
+        <button
+          onClick={handleFavorite}
+          disabled={isFavoriteLoading}
+          className={`mt-5 rounded-md border px-4 py-2 text-sm font-medium transition ${
+            article.favorited
+              ? "border-pink-500 bg-pink-500 text-white"
+              : "border-green-600 text-green-700 hover:bg-green-600 hover:text-white"
+          }`}
+        >
+          {isFavoriteLoading
+            ? "Loading..."
+            : article.favorited
+              ? `♥ Favorited (${article.favoritesCount})`
+              : `♡ Favorite (${article.favoritesCount})`}
+        </button>
+      )}
       {article.tagList?.length > 0 && (
         <div className="flex flex-wrap gap-2 mt-6">
           {article.tagList.map((tag) => (
@@ -112,7 +157,7 @@ function ArticleDetails() {
           ))}
         </div>
       )}
-      {token && (
+      {token && isAuthor && (
         <button
           onClick={() => setShowDeleteModal(true)}
           className={buttonStyles}
@@ -120,7 +165,7 @@ function ArticleDetails() {
           Delete article
         </button>
       )}
-      {token && (
+      {token && isAuthor && (
         <Link className={buttonStyles} to={`/articles/${slug}/edit`}>
           Edit article
         </Link>
