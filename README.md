@@ -4,7 +4,7 @@ A responsive blogging platform built with React and TypeScript, inspired by the 
 
 ## 🚀 Live Demo
 
-[Visit Realworld Blog](https://react-core-413-1t7qgo2xz-rimu45.vercel.app/)
+[Visit Realworld Blog](js-development-react-core-4-13.vercel.app)
 
 ## ✨ Features
 
